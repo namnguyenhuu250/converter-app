@@ -1,0 +1,28 @@
+import streamlit as st
+
+st.set_page_config(page_title="Bộ Chuyển Đổi Kỹ Thuật", page_icon="⚙️")
+st.title("⚙️ Công Cụ Chuyển Đổi Đơn Vị")
+
+category = st.sidebar.selectbox("Chọn nhóm đơn vị:", ["Chiều dài (Inch - mm)", "Áp suất (psi - MPa)"])
+
+if category == "Chiều dài (Inch - mm)":
+    col1, col2 = st.columns(2)
+    with col1:
+        inch = st.number_input("Nhập Inch:", format="%.4f")
+        if inch:
+            st.success(f"{inch} inch = {inch * 25.4:.2f} mm")
+    with col2:
+        mm = st.number_input("Nhập mm:", format="%.4f")
+        if mm:
+            st.success(f"{mm} mm = {mm / 25.4:.4f} inch")
+
+elif category == "Áp suất (psi - MPa)":
+    col1, col2 = st.columns(2)
+    with col1:
+        psi = st.number_input("Nhập PSI:", format="%.4f")
+        if psi:
+            st.success(f"{psi} psi = {psi * 0.00689476:.4f} MPa")
+    with col2:
+        mpa = st.number_input("Nhập MPa:", format="%.4f")
+        if mpa:
+            st.success(f"{mpa} MPa = {mpa / 0.00689476:.2f} psi")
